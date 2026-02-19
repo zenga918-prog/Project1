@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<meta charset="UTF-8">
+<title>The Book of Sand</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+
+margin:0;
+font-family:'Inter',sans-serif;
+
+background:radial-gradient(circle at center, #e4e40e 0%, #000000 70%);
+color:rgba(255,255,255,.92);
+
+height:100vh;
+overflow:hidden;
+
+transition:background 2s ease;
+
+}
+
+
+
+.story-title{
+position:fixed;
+top:28px;
+left:40px;
+
+font-size:13px;
+letter-spacing:.32em;
+font-weight:500;
+
+opacity:.75;
+}
+
+
+
+
+.home{
+
+position:fixed;
+bottom:28px;
+right:40px;
+
+font-size:11px;
+letter-spacing:.18em;
+
+color:rgba(255,255,255,.7);
+
+text-decoration:none;
+
+opacity:.5;
+transition:.3s;
+
+}
+
+.home:hover{
+opacity:1;
+}
+
+
+
+
+.sand-stage{
+
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+
+}
+
+
+
+
+#page{
+
+width:100%;
+max-width:580px;
+
+padding:0 32px;
+
+transition:opacity .6s ease;
+
+}
+
+
+
+
+.fragment{
+
+font-size:16px;
+line-height:1.9;
+
+letter-spacing:.01em;
+
+text-align:justify;
+hyphens:auto;
+
+opacity:0;
+transform:translateY(10px);
+
+animation:fadeIn 1.2s ease forwards;
+
+}
+
+
+
+
+@keyframes fadeIn{
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+
+
+
+body.popup-active .fragment{
+
+opacity:.25;
+
+}
+
+
+
+
+.link,
+.link-word{
+
+  color:inherit;
+  text-decoration:none;
+
+  border:2px solid currentColor;
+  border-radius:2px;
+
+  padding:0 3px;
+
+  /* 关键：让边框变淡，而不是字 */
+  border-color:rgba(255,255,255,.22);
+
+  transition:border-color .25s ease;
+
+  cursor:crosshair;
+
+}
+
+.link:hover,
+.link-word:hover{
+
+  border-color:currentColor;
+
+}
+
+
+.controls{
+
+position:fixed;
+bottom:90px;      /* 原来45px → 提高一倍 */
+left:50%;
+transform:translateX(-50%);
+
+display:flex;
+flex-direction:column;
+align-items:center;
+
+gap:12px;
+
+}
+
+.popup{
+
+font-size:11px;
+letter-spacing:.18em;
+opacity:0;
+pointer-events:none;
+
+transition:.35s;
+
+text-align:center;
+
+color:rgba(255,255,255,.7);
+
+}
+
+.popup.show{
+
+opacity:1;
+pointer-events:auto;
+
+}
+
+.popup-options{
+
+margin-top:6px;
+
+}
+
+.popup-options span{
+
+margin:0 14px;
+cursor:pointer;
+opacity:.6;
+transition:.3s;
+
+}
+
+.popup-options span:hover{
+opacity:1;
+}
+
+
+
+.buttons{
+
+display:flex;
+gap:28px;
+
+}
+
+button{
+
+background:none;
+border:1px solid rgba(255,255,255,.25);
+border-radius:2px;
+
+padding:6px 14px;
+
+font-family:'Inter',sans-serif;
+letter-spacing:0.04em;
+color:rgba(255,255,255,.7);
+
+font-size:12px;
+l;   /* 字距收紧 */
+
+cursor:pointer;
+
+transition:.25s;
+
+}
+button:hover{
+
+border-color:rgba(255,255,255,.8);
+color:white;
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="story-title">
+THE BOOK OF SAND
+</div>
+
+
+<a href="index.html" class="home">
+BACK TO HOME
+</a>
+
+
+
+<main class="sand-stage">
+
+<div id="page"></div>
+
+<div class="controls">
+
+<div class="popup" id="popup">
+
+<div>
+THIS WORD EXISTS ELSEWHERE.
+</div>
+
+<div class="popup-options">
+<span onclick="stay()">STAY</span>
+<span onclick="jump()">JUMP</span>
+</div>
+
+</div>
+
+
+<div class="buttons">
+
+<button id="prev">
+← previous page
+</button>
+
+<button id="next">
+turn the page →
+</button>
+
+</div>
+
+</div>
+
+</main>
+
+
+
+<script>
+
+
+const fragments=[
+
+`The Book of Sand is so called because neither this <span class="link-word" data-target="The Circular Ruins.html">book</span>
+ nor the sand has any beginning or end. When he placed it in my hands, I immediately perceived that it was unlike any other object I had encountered. Its weight was disproportionate to its size, as if it contained more than its material form suggested. He told me, with complete seriousness, that its number of pages was infinite. He insisted that no page was the first page and none was the last. I assumed he was speaking metaphorically, but his calm certainty disturbed me. I opened it cautiously. The text was printed in narrow columns, uniform and austere. Nothing in its appearance explained its impossibility. Yet when I attempted to relocate a page I had just seen, it had vanished, replaced by another. The structure did not obey sequence. It behaved like a system without origin.`,
+
+`The  line  is  made  up  of  an  infinite  number  of 
+points;  the  plane  of  an  infinite  number  of  lines; 
+the  volume  of  an  <span class="link-word" data-target="3story.html">infinite</span>.  number  of  planes;  the 
+hypervolume  of  an  infinite  number  of  volumes. 
+.  .  .  No,  unquestionably  this  is  not — more  geome- 
+trico — the  best  way  of  beginning  my  story.  To 
+claim  that  it  is  true  is  nowadays  the  convention  of 
+every  made-up  story.  Mine,  however,  is  true. `,
+
+`He demonstrated its nature with unsettling precision. He placed his thumb between two pages and withdrew it. When he reopened the book, those pages were gone, replaced by others. He repeated this gesture, and each time the result was identical. The object denied stability. It refused repetition. It existed in a state of perpetual variation, like a <span class="link-word" data-target="The Circular Ruins.html">dream</span> that reorganized itself each time it was remembered. I understood then that the book was not merely strange. It was incompatible with reality as I understood it.`,
+
+`I  live  alone  in  a  fourth-floor  apartment  on  Bel- 
+grano  Street,  in  Buenos  Aires.  Late  one  evening,  a 
+few  months  back,  I  heard  a  knock  at  my  door.  I 
+opened  it  and  a  stranger  stood  there.  He  was  a  tall 
+man,  with  nondescript  features — or  perhaps  it  was 
+my  myopia  that  made  them  seem  that  way. 
+Dressed  in  gray  and  carrying  a  gray  suitcase  in  his 
+hand,  he  had  an  unassuming  look  about  him.  I 
+saw  at  once  that  he  was  a  foreigner.  At  first,  he 
+struck  me  as  old;  only  later  did  I  realize  that  I  had 
+been  misled  by  his  thin  blond  hair,  which  was,  in  a 
+Scandinavian  sort  of  way,  almost  white.  During  the 
+course  of  our  conversation,  which  was  not  to  last 
+an  hour,  I  found  out  that  he  came  from  the  Ork- 
+neys. `,
+
+`I attempted to confine it, to treat it as an ordinary object. I placed it on a shelf and tried to ignore it. Yet its presence persisted in my thoughts. I feared losing it, but I also feared understanding it. It undermined certainty. It suggested that what we perceived as stable was merely provisional. The book did not belong to matter. It belonged to possibility.`,
+
+`I  invited  him  in,  pointing  to  a  chair.  He  paused 
+awhile  before  speaking.  A  kind  of  gloom  ema- 
+nated from  him — as  it  does  now  from  me. 
+
+"I  sell  Bibles,"  he  said. 
+
+Somewhat  pedantically,  I  replied,  "In  this  house 
+are  several  English  Bibles,  including  the  first — 
+John  Wiclif's.  I  also  have  Cipriano  de  Valera's, 
+Luther's — which,  from  a  literary  viewpoint,  is  the 
+worst — and  a  Latin  copy  of  the  Vulgate.  As  you 
+see,  it's  not  exactly  Bibles  I  stand  in  need  of." 
+
+After  a  few  moments  of  silence,  he  said,  "I  don't 
+only  sell  Bibles.  I  can  show  you  a  holy  book  I  came 
+across  on  the  outskirts  of  Bikaner.  It  may  interest 
+you." `,
+
+`He  opened  the  suitcase  and  laid  the  book  on  a 
+table.  It  was  an  octavo  volume,  bound  in  cloth. 
+There  was  no  doubt  that  it  had  passed  through 
+many  hands.  Examining  it,  I  was  surprised  by  its 
+unusual  weight.  On  the  spine  were  the  words 
+"Holy  Writ"  and,  below  them,  "Bombay." 
+
+"Nineteenth  century,  probably,"  I  remarked. 
+
+"I  don't  know,"  he  said.  "I've  never  found  out." 
+
+I  opened  the  book  at  random.  The  script  was 
+strange  to  me.  The  pages,  which  were  worn  and 
+typographically  poor,  were  laid  out  in  double  col- 
+umns, as  in  a  Bible.  The  text  was  closely  printed, 
+and  it  was  ordered  in  versicles.  In  the  upper 
+corners  of  the  pages  were  Arabic  numbers.  I  no- 
+ticed that  one  left-hand  page  bore  the  number  (let 
+us  say)  40,514  and  the  facing  right-hand  page  999. 
+I  turned  the  leaf;  it  was  numbered  with  eight 
+digits.  It  also  bore  a  small  illustration,  like  the  kind 
+used  in  dictionaries — an  anchor  drawn  with  pen 
+and  ink,  as  if  by  a  schoolboy's  clumsy  hand. 
+
+It  was  at  this  point  that  the  stranger  said,  "Look `,
+
+`"It's  a  deal,"  he  said. 
+
+It  amazed  me  that  he  did  not  haggle.  Only  later 
+was  I  to  realize  that  he  had  entered  my  house  with 
+his  mind  made  up  to  sell  the  <span class="link-word" data-target="The Circular Ruins.html">book</span>.  Without  count- 
+ing the  money,  he  put  it  away. 
+
+We  talked  about  India,  about  Orkney,  and 
+about  the  Norwegian  jails  who  once  ruled  it.  It 
+was  night  when  the  man  left.  I  have  not  seen  him 
+again,  nor  do  I  know  his  name. 
+
+I  thought  of  keeping  the  Book  of  Sand  in  the 
+space  left  on  the  shelf  by  the  Wiclif,  but  in  the  end 
+I  decided  to  hide  it  behind  the  volumes  of  a  bro- 
+ken set  of  The  Thousand  and  One  Nights.  I  went 
+to  bed  and  did  not  sleep.  At  three  or  four  in  the 
+morning,  I  turned  on  the  light.  I  got  down  the  im- 
+possible book  and  leafed  through  its  pages.  On 
+one  of  them  I  saw  engraved  a  mask.  The  upper 
+corner  of  the  page  carried  a  number,  which  I  no 
+longer  recall,  elevated  to  the  ninth  power. 
+`
+
+];
+
+
+const page=document.getElementById("page");
+const nextBtn=document.getElementById("next");
+const prevBtn=document.getElementById("prev");
+const popup=document.getElementById("popup");
+
+let historyStack=[];
+let currentTarget=null;
+
+
+function showRandomFragment(){
+
+const current=page.innerHTML;
+
+if(current)
+historyStack.push(current);
+
+page.style.opacity=0;
+
+setTimeout(()=>{
+
+const text=fragments[Math.floor(Math.random()*fragments.length)];
+page.innerHTML=`<p class="fragment">${text}</p>`;
+page.style.opacity=1;
+
+},180);
+
+}
+
+
+function showPreviousFragment(){
+
+if(historyStack.length>0){
+
+page.style.opacity=0;
+
+setTimeout(()=>{
+
+page.innerHTML=historyStack.pop();
+page.style.opacity=1;
+
+},180);
+
+}
+
+}
+
+
+nextBtn.addEventListener("click",showRandomFragment);
+prevBtn.addEventListener("click",showPreviousFragment);
+
+
+page.addEventListener("click",e=>{
+
+if(e.target.classList.contains("link-word")){
+
+currentTarget=e.target.dataset.target;
+
+popup.classList.add("show");
+document.body.classList.add("popup-active");
+
+}
+
+});
+
+
+function stay(){
+
+popup.classList.remove("show");
+document.body.classList.remove("popup-active");
+
+}
+
+
+function jump(){
+
+window.location.href=currentTarget;
+
+}
+
+
+showRandomFragment();
+
+</script>
+
+</body>
+</html>
+
+
